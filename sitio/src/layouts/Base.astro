@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '@fontsource/bungee/latin-400.css';
+import '../styles/global.css';
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import atkinson from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
+const { t, title = t.title, index = true } = Astro.props;
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={t.description} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={atkinson} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {!index && <meta name="robots" content="noindex" />}
+    {Astro.site && index && <>
+      <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+      <meta property="og:image" content={new URL(`/og-${t.lang}.png`, Astro.site)} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={t.og} />
+      <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+      <link rel="alternate" hreflang="es" href={getAbsoluteLocaleUrl('es')} />
+      <link rel="alternate" hreflang="en" href={getAbsoluteLocaleUrl('en')} />
+      <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('es')} />
+    </>}
+    <script is:inline>
+      // Antes de pintar: evita el destello del tema equivocado
+      (() => {
+        const r = document.documentElement; let m = null;
+        try { m = localStorage.getItem('theme'); } catch {}
+        r.classList.add('js');
+        if (m ? m === 'night' : matchMedia('(prefers-color-scheme:dark)').matches) r.classList.add('night');
+      })();
+    </script>
+  </head>
+  <body><slot /></body>
+</html>

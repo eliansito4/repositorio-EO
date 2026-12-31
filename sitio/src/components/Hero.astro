@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import elian from '../assets/elian.webp';
+const { t } = Astro.props;
+const [projects, , , , contact] = t.nav;
+---
+<header class="demo"><div class="stage">
+  <div class="intro">
+    <div class="photo"><Image src={elian} alt={t.ui.photo} widths={[200, 400, 800]} sizes="(max-width:860px) 88px, 180px" format="webp" loading="eager" fetchpriority="high" /></div>
+    <h1>{t.hero.title}</h1>
+    <p>{t.hero.text}</p>
+    <div class="go"><a href={`#${projects.id}`}>{t.hero.cta}</a><a href={`#${contact.id}`}>{t.hero.contact}</a><a href={t.cv} download aria-label={t.hero.cv}><span class="long">{t.hero.cv.replace(' CV', '')}&nbsp;</span>CV</a></div>
+    <p class="live">Barranquilla<span class="clock"></span></p>
+  </div>
+  <nav class="tags" aria-label={t.ui.floors}>
+    {t.nav.slice(0, 4).map((n, i) => <a href={`#${n.id}`} data-f={3 - i}>{n.label}<small>{n.hint}</small></a>)}
+  </nav>
+  <a class="skip" href={`#${projects.id}`}>{t.ui.skipAnim}</a>
+  <p id="msg" hidden>{t.ui.no3d}</p>
+</div></header>

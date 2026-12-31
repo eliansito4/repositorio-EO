@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#e1e9e2;color:#17332b;font-family:"Atkinson Hyperlegible Next Variable"}
+canvas{position:absolute;left:500px;top:0;width:700px;height:630px}
+div{position:absolute;left:64px;top:0;width:500px;height:630px;display:flex;flex-direction:column;justify-content:center;z-index:1}
+h1{font-size:66px;line-height:1.05;letter-spacing:-.02em;margin:0 0 22px;text-wrap:balance}p{font-size:30px;margin:0}
+</style>
+<div><h1></h1><p></p></div><canvas></canvas>
+<script type="module">
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '@fontsource/bungee/latin-400.css';
+import { createScene } from '/src/scripts/scene.js';
+import es from '/src/i18n/es.js';
+import en from '/src/i18n/en.js';
+const t = location.search === '?en' ? en : es;
+document.querySelector('h1').textContent = t.hero.title;
+document.querySelector('p').textContent = t.title;
+await Promise.all([document.fonts.load('40px Bungee'), document.fonts.load('700 40px "Atkinson Hyperlegible Next Variable"')]);
+const api = await createScene(document.querySelector('canvas'), { name: 'ELIAN ORTEGA', floors: t.nav.slice(0, 4).map(n => n.label).reverse(), contact: t.nav[4].label });
+api.setNight(0); api.resize(700, 630);
+const draw = () => { api.update(.66, null, null); api.render(); requestAnimationFrame(draw); };
+draw();
+</script>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import es from '../i18n/es.js';
+import en from '../i18n/en.js';
+// Un solo 404 para todo el sitio: se muestra en el idioma de la dirección
+---
+<Base t={es} title="404, Elian Ortega" index={false}>
+  {[es, en].map(t => {
+    const home = t.lang === 'es' ? '/' : '/en/';
+    return <main class="lost" lang={t.lang} hidden={t.lang === 'en'}>
+      <div><h1>{t.lost.title}</h1><p>{t.lost.text}</p><div class="go"><a href={home}>{t.lost.home}</a></div></div>
+      <nav class="tower" aria-label={t.ui.floors}>
+        <div class="sign" aria-hidden="true">Elian Ortega</div><div class="posts"></div>
+        <div class="rows">{t.nav.slice(0, 2).map(n => <a href={`${home}#${n.id}`}><i></i><span>{n.label}</span></a>)}</div>
+        <div class="gap" aria-hidden="true">{t.lost.gap}</div>
+        <div class="rows">{t.nav.slice(2, 4).map(n => <a href={`${home}#${n.id}`}><i></i><span>{n.label}</span></a>)}</div>
+      </nav>
+    </main>;
+  })}
+  <script is:inline>
+    if (/^\/en(\/|$)/.test(location.pathname)) {
+      document.documentElement.lang = 'en';
+      document.querySelectorAll('.lost').forEach(m => { m.hidden = m.lang !== 'en'; });
+    }
+  </script>
+</Base>

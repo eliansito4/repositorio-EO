@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Side from './Side.astro';
+import jerdd from '../assets/jerdd.webp';
+import jerddpos from '../assets/jerddpos.png';
+
+const { t } = Astro.props;
+const shots = { jerdd, jerddpos };
+const [projects, services, skills, about, contact] = t.nav;
+const otherUrl = t.lang === 'es' ? '/en/' : '/';
+const otherLang = t.lang === 'es' ? 'en' : 'es';
+const labels = JSON.stringify({ floors: t.nav.slice(0, 4).map(n => n.label).reverse(), contact: contact.label });
+---
+<Base t={t}>
+  <a class="tocontent" href={`#${projects.id}`}>{t.ui.skipContent}</a>
+  <canvas id="gl" aria-hidden="true" data-labels={labels}></canvas>
+  <nav class="top" aria-label={t.ui.main}>
+    <a href={`#${projects.id}`}>{projects.label}</a><a class="wide" href={`#${contact.id}`} data-contact>{contact.label}</a>
+    <a class="lang" href={otherUrl} lang={otherLang} hreflang={otherLang} aria-label={`${t.ui.other}, ${t.ui.otherLabel}`}>{t.ui.other}</a>
+    <button class="mode" type="button" data-night={t.ui.night} data-day={t.ui.day} data-to-night={t.ui.toNight} data-to-day={t.ui.toDay}>{t.ui.night}</button>
+  </nav>
+  <Hero t={t} />
+  <Side t={t} />
+  <main class="read">
+    <section id={projects.id}><h2>{projects.label}</h2>
+      {t.projects.map(p => <article class="work">
+        <Image class="shot" src={shots[p.key]} alt={p.alt} widths={[480, 800, 1280]} sizes="(max-width:860px) 92vw, 760px" format="webp" quality={82} />
+        <h3>{p.name}</h3>
+        <p>{p.text}</p>
+        <p><b>{p.stack}</b></p>
+        <div class="links"><a href={p.url}>{p.link}</a></div>
+      </article>)}
+    </section>
+    <section id={services.id}><h2>{services.label}</h2>
+      <div class="svc">{t.services.map(s => <div><h3>{s.name}</h3><p>{s.text}</p></div>)}</div>
+    </section>
+    <section id={skills.id}><h2>{skills.label}</h2>
+      <dl>{t.skills.map(s => <div><dt>{s.name}</dt><dd>{s.text}</dd></div>)}</dl>
+    </section>
+    <section id={about.id}><h2>{about.label}</h2>
+      {t.about.map(p => <p set:html={p} />)}
+      <h3 class="sub">{t.education.title}</h3>
+      {t.education.items.map(e => <p><b>{e.name}</b><br />{e.text}</p>)}
+    </section>
+    <section id={contact.id}><h2>{contact.label}</h2>
+      <p>{t.contact}</p>
+      <div class="links"><a href="mailto:eliorbe0407@gmail.com">eliorbe0407@gmail.com</a><a href="https://co.linkedin.com/in/elian-ortega-bbb9733a7">LinkedIn</a><a href="https://github.com/eliansito4">GitHub</a><a href={t.cv} download>{t.hero.cv}</a></div>
+      <footer><span>Elian Ortega, Barranquilla</span><a class="lang" href={otherUrl} lang={otherLang} hreflang={otherLang}>{t.ui.otherLabel}</a><button class="mode" type="button" data-night={t.ui.night} data-day={t.ui.day} data-to-night={t.ui.toNight} data-to-day={t.ui.toDay}>{t.ui.night}</button></footer>
+    </section>
+  </main>
+  <script>import '../scripts/hero.js';</script>
+</Base>

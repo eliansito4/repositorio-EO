@@ -1,0 +1,13 @@
+---
+const { t } = Astro.props;
+const contact = t.nav[4];
+---
+<aside class="side">
+  <div class="sign">Elian Ortega</div><div class="posts"></div>
+  <nav aria-label={t.ui.sections}>
+    <div class="rows">
+      {t.nav.slice(0, 4).map(n => <a href={`#${n.id}`}><i></i><span>{n.label}</span></a>)}
+    </div>
+    <a class="mail" href={`#${contact.id}`}><svg viewBox="0 0 36 36" aria-hidden="true"><path class="post" d="M15 22h6v14h-6z"/><path fill="#a82a4c" d="M4 4h28v20H4z"/><path fill="#fbfaf4" d="M10 11h16v4H10z"/></svg><span>{contact.label}</span></a>
+  </nav>
+</aside>
